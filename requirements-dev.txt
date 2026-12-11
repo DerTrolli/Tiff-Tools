@@ -1,0 +1,4 @@
+# Tests and exe build (on top of requirements.txt)
+-r requirements.txt
+pytest==9.2.0
+pyinstaller==6.22.3

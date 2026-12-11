@@ -1,0 +1,92 @@
+{
+  "drawing_size": [
+    9000,
+    6000
+  ],
+  "dpi": [
+    400,
+    400
+  ],
+  "params": {
+    "layout": "lr",
+    "overlap": 0.18,
+    "angles": [
+      0.0,
+      0.9
+    ],
+    "border_px": 120
+  },
+  "convention": "matrix maps section image coords -> drawing coords, Qt pixel centres at +0.5",
+  "sections": [
+    {
+      "file": "section_1.tif",
+      "size": [
+        5550,
+        6240
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          -120.0
+        ],
+        [
+          0.0,
+          1.0,
+          -120.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "region": [
+        0.0,
+        0.0,
+        5310.0,
+        6000
+      ],
+      "angle_deg": 0.0,
+      "scale": 1.0,
+      "border_px": 120,
+      "negative": false,
+      "quarter_turns_ccw": 0
+    },
+    {
+      "file": "section_2.tif",
+      "size": [
+        5550,
+        6240
+      ],
+      "matrix": [
+        [
+          0.9998766324816606,
+          -0.015707317311820675,
+          3624.8300861879343
+        ],
+        [
+          0.015707317311820675,
+          0.9998766324816606,
+          -180.1700945816935
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "region": [
+        3690.0,
+        0.0,
+        9000.0,
+        6000
+      ],
+      "angle_deg": 0.9,
+      "scale": 1.0,
+      "border_px": 120,
+      "negative": false,
+      "quarter_turns_ccw": 0
+    }
+  ]
+}

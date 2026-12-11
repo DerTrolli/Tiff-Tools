@@ -1,0 +1,6 @@
+# Runtime
+PySide6_Essentials==6.12.1
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+pypdfium2==5.15.2
