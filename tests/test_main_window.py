@@ -39,13 +39,19 @@ def _pump(ms: int = 20) -> None:
     loop.exec()
 
 
+def _busy(w) -> bool:
+    return w._busy_job is not None or any(j.isRunning() for j in w._jobs)
+
+
 def _wait(w, timeout: float = 120) -> None:
+    """Wait until no job runs and none starts for a while: a finished job can queue the next one
+    (e.g. batch loading -> automatic alignment via QTimer.singleShot)."""
     t = time.time()
-    _pump(30)
-    while (w._busy_job is not None or any(j.isRunning() for j in w._jobs)) and time.time() - t < timeout:
-        _pump(30)
-    assert w._busy_job is None, "job did not finish in time"
-    _pump(50)
+    idle = 0
+    while idle < 3 and time.time() - t < timeout:
+        _pump(50)
+        idle = 0 if _busy(w) else idle + 1
+    assert not _busy(w), "job did not finish in time"
 
 
 def _copy(tmp_path, sample: str, stem: str) -> list[str]:
