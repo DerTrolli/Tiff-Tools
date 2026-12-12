@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComb
 
 from ..core import compose, convert, imaging, split
 from ..core.split import Region
+from ..i18n import tr_n as _pl
 from ..i18n import tr
 from .convert_window import FILE_FILTER, FileTree, human_size
 from .icons import app_icon, icon, logo_pixmap, pixmap
@@ -39,9 +40,6 @@ STEP_TITLES = {"scans": "Scans", "split": "Separate", "save": "Save"}
 PREVIEW_SIDE = 2500
 MAX_HISTORY = 60
 
-
-def _pl(n: int, one: str, many: str) -> str:
-    return tr(one if n == 1 else many, n=n)
 
 
 def _pm(arr: np.ndarray, w: int, h: int) -> QPixmap:

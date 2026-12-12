@@ -52,6 +52,11 @@ def tr(text: str, **kw) -> str:
     return text.format(**kw) if kw else text
 
 
+def tr_n(n: int, one: str, many: str, **kw) -> str:
+    """Translate the singular or plural template (both contain {n}) and fill it in."""
+    return tr(one if n == 1 else many, n=n, **kw)
+
+
 def tr_core(message: str) -> str:
     """Translate a dynamic English message from the core (e.g. align verdicts)."""
     if _LANG != "de" or not message:
