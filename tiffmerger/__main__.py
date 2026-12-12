@@ -27,6 +27,10 @@ def _setup_logging() -> str:
             import io
             sys.stdout = sys.stdout or io.StringIO()
             sys.stderr = sys.stderr or io.StringIO()
+    # Route `logging` (e.g. best-effort steps that failed) into the same place as print/tracebacks.
+    import logging
+    logging.basicConfig(level=logging.INFO, stream=sys.stderr,
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     return log
 
 

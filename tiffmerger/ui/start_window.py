@@ -181,7 +181,8 @@ class StartWindow(QMainWindow):
             cmd = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, "-m", "tiffmerger"]
             try:
                 subprocess.Popen(cmd, close_fds=True)
-            except Exception:
+            except Exception as e:
+                QMessageBox.warning(self, "TIFF Tools", tr("Couldn't restart: {e}", e=e))
                 return
             QApplication.instance().quit()
 
