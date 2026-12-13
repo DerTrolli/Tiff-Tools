@@ -79,6 +79,7 @@ from __future__ import annotations
 
 import ctypes
 import hashlib
+import logging
 import os
 import re
 import sys
@@ -88,6 +89,8 @@ from PySide6.QtCore import QEvent, QObject, QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QFont, QIcon, QImage, QPainter, QPalette, QPen, QPixmap
 from PySide6.QtWidgets import (QApplication, QDialogButtonBox, QMessageBox, QPushButton, QButtonGroup, QFrame, QGraphicsDropShadowEffect, QHBoxLayout,
                                QPushButton, QSizePolicy, QToolButton, QWidget)
+
+log = logging.getLogger("tiffmerger.theme")
 
 DARK: dict[str, str] = {
     # surfaces
@@ -208,7 +211,7 @@ def set_titlebar(widget: QWidget) -> None:
             v = ctypes.c_int(c.red() | (c.green() << 8) | (c.blue() << 16))
             dwm.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(v), ctypes.sizeof(v))
     except Exception:
-        pass
+        log.debug("coloured title bar not available", exc_info=True)  # older Windows: cosmetic only
 
 
 set_dark_titlebar = set_titlebar  # backwards-compatible alias
@@ -613,7 +616,7 @@ def apply_theme(app: QApplication, mode: str = "light") -> None:
         from . import icons
         icons.clear_cache()
     except Exception:
-        pass
+        log.warning("couldn't clear the icon cache", exc_info=True)
     ensure_fonts()
     app.setStyle("Fusion")
     app.setPalette(_palette())

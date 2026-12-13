@@ -12,6 +12,7 @@ Coordinates: pairs are ``src`` = moving *base* image coords, ``dst`` = target *i
 """
 from __future__ import annotations
 
+import logging
 import math
 import time
 
@@ -31,6 +32,8 @@ from . import icons
 from .imageitem import LayerImageItem
 from .qtutil import gray_qimage, rectf
 from .theme import COLORS, add_shadow, qcolor
+
+log = logging.getLogger("tiffmerger.match_view")
 
 # Eight pair colours that read on white paper and are neither pure red nor cyan.
 PAIR_COLORS = ["#e8590c", "#9c36b5", "#2b8a3e", "#e64980", "#1971c2", "#b08900", "#8d5524", "#5f3dc4"]
@@ -995,7 +998,7 @@ class MatchView(QWidget):
             try:
                 return align.fit_transform(np.array(self._dst), np.array(self._src), "similarity").matrix
             except Exception:
-                pass
+                log.debug("similarity prediction failed, using the first pair only", exc_info=True)
         if n >= 1:
             L = np.eye(3)
             if self._initial is not None:
@@ -1098,6 +1101,7 @@ class MatchView(QWidget):
             r = align.refine_point(self._target.image(), dst, self._moving.base_image(), guess,
                                    ref_to_mov=self.predictor(), search_radius=radius)
         except Exception:
+            log.warning("snapping a match point failed; keeping the clicked position", exc_info=True)
             return None
         return None if r is None else (float(r[0][0]), float(r[0][1]))
 

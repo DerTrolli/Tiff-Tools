@@ -1,0 +1,31 @@
+name: Build exe
+
+# Manual only: Actions tab -> "Build exe" -> "Run workflow".
+# Produces the portable "TIFF Tools.exe" (no installer) as a download on the run page.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Create .venv (build.ps1 expects it)
+        run: |
+          python -m venv .venv
+          .venv\Scripts\python -m pip install -r requirements-dev.txt
+      - name: Run tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: .venv\Scripts\python -m pytest -q
+      - name: Build
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TIFF-Tools-exe
+          path: dist/TIFF Tools.exe
+          retention-days: 14

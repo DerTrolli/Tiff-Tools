@@ -13,7 +13,7 @@ This file holds the rules and the knowledge that are not visible from the code a
 ## Workflow
 
 - Work directly on `main` and push there; there is no PR process.
-- Before every push, run the full test suite. It must be green:
+- Before every push, run the full test suite. It must be green (GitHub Actions also runs it on Windows for every push):
   `QT_QPA_PLATFORM=offscreen python -m pytest -q` (Linux) or `.venv\Scripts\python -m pytest -q` (Windows).
 - Keep commits focused and describe them in plain words.
 - **Releases**: any change that ends up in a new exe bumps `__version__` in `tiffmerger/version.py`

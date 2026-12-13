@@ -42,6 +42,8 @@ One optional test runs on real scans if `TIFFTOOLS_REAL_SCANS` points to a folde
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
 ```
 
+Or on GitHub: Actions → **Build exe** → *Run workflow*; the exe is attached to the run as a download.
+
 Produces `dist\TIFF Tools.exe`: a single file to put on a network share. It is a small C# launcher
 (compiled with the .NET Framework `csc.exe` that ships with Windows) with a PyInstaller build embedded.
 On first start it unpacks to `%LOCALAPPDATA%\TIFF Tools\app\<hash>` (about a minute, about 200 MB); later starts are fast.
@@ -64,7 +66,8 @@ A test makes sure the two match; `build.ps1` writes the version into the exe's f
 tiffmerger/
   core/        image processing without Qt: loading (TIFF/PDF), alignment, composing, batch grouping,
                conversion, drawing splitting
-  ui/          PySide6 windows: start screen, merge tool, conversion tool, split tool, theme, icons
+  ui/          PySide6 windows: start screen, merge tool (main_window + main_align/main_batch), conversion tool,
+               split tool, theme, icons
   i18n/        German translations (English is the source language in the code)
   version.py   version number + changelog access
 launcher/      C# launcher for the single-file exe
